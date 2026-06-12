@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glided Bun Mansion</title>
+</head>
+<body>
+        <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #faf7f2;
+      color: #2b2b2b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Noto Serif TC', serif;
+      letter-spacing: 1px;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      background: rgba(40, 16, 8, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #f7d27b;
+    }
+
+    .logo-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  padding: 3px;
+
+  background: linear-gradient(
+    135deg,
+    #fff4b0,
+    #d4a94d,
+    #fff0a0,
+    #b8860b
+  );
+
+  box-shadow:
+    0 0 0 2px rgba(255,215,100,0.3),
+    0 6px 18px rgba(0,0,0,0.35);
+}
+
+.logo-icon img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+    .logo h2 {
+      font-size: 1.4rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      color: white;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: #f7d27b;
+      transition: 0.3s;
+    }
+
+    .order-btn {
+      padding: 0.75rem 1.4rem;
+      background: linear-gradient(135deg, #d9a33d, #ffeb9a);
+      color: #4e190e;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(35,15,10,0.72), rgba(35,15,10,0.75)),
+        url('asset/background/background\ pau.png') center/cover;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      padding-top: 100px;
+    }
+
+    .hero-subtitle {
+      color: #f8cf75;
+      margin-bottom: 1rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.6rem);
+      line-height: 1.1;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      margin-bottom: 2rem;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #d9a33d, #ffefaa);
+      color: #5c1b0f;
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(255,255,255,0.5);
+      color: white;
+    }
+
+    .primary-btn:hover,
+    .secondary-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* SECTION STYLING */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header span {
+      color: #b78a34;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .section-header h2,
+    #story h2 {
+
+      font-size: 3rem;
+
+      background: linear-gradient(
+        135deg,
+        #fff8d6 0%,
+        #f6d878 18%,
+        #c48b2d 35%,
+        #fff0a6 50%,
+        #b8731f 65%,
+        #f4d36e 82%,
+        #fff7cf 100%
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    /* MENU */
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      transition: 0.4s ease;
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .menu-image {
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .menu-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .menu-content {
+      padding: 1.6rem;
+    }
+
+    .menu-content h3 {
+      font-size: 1.4rem;
+      color: #4d140e;
+      margin-bottom: 0.7rem;
+    }
+
+    .menu-content p {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .price-tag {
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: #fff3d8;
+      color: #9a6818;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* BRAND STORY */
+
+    .story {
+      background: linear-gradient(to right, #42100f, #5e1b15);
+      color: white;
+    }
+
+    #story {
+        padding-top: 180px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .story-image {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .story-text h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 1.5rem;
+      color: goldenrod;
+    }
+
+    .story-text p {
+      line-height: 2;
+      margin-bottom: 1rem;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .feature-list {
+      margin-top: 2rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd97f;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* PROMOTION */
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .promo-card {
+      padding: 2rem;
+      border-radius: 24px;
+      background: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+      border-top: 5px solid #d6a13d;
+    }
+
+    .promo-card h3 {
+      color: #4c1811;
+      margin-bottom: 1rem;
+    }
+
+    .promo-card p {
+      color: #666;
+      line-height: 1.8;
+    }
+
+    /* ORDER SECTION */
+
+    .order-section {
+      background:
+        linear-gradient(rgba(48,18,12,0.8), rgba(48,18,12,0.85)),
+        url('asset/background/background\ pau.png') center/cover fixed;
+      color: white;
+      text-align: center;
+    }
+
+    .order-section h2 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      color: #ffdc85;
+    }
+
+    .order-section p {
+      max-width: 720px;
+      margin: auto;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .delivery-buttons {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .delivery-btn {
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      background: white;
+      color: #56170f;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #1d0a07;
+      color: rgba(255,255,255,0.75);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand h3 {
+      color: #f5d17c;
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .footer-brand p,
+    .footer-links a,
+    .footer-contact p {
+      line-height: 1.8;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        text-align: center;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .order-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+  <header>
+
+    <div class="container navbar">
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="asset/logo/logo_steamedbun.jpeg" alt="金包府 Logo">
+        </div>
+        <div>
+          <h2>金包府</h2>
+          <small>Gilded Bun Mansion</small>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="about.html">品牌故事</a>
+        <a href="promotion.html">優惠活動</a>
+        <a href="contact.html">聯絡資訊</a>
+      </nav>
+
+      <a 
+      href="https://forms.gle/6wAy2zNPEWosfK5W9" target="_blank" class="order-btn">立即下單
+      </a>
+    </div>
+  </header>
+
+  <section class="story" id="story">
+
+  <div class="container">
+
+    <div class="section-header">
+      <span>About Us</span>
+      <h2>歡迎來到金包府：獻給百姓的御膳饗宴</h2>
+    </div>
+
+
+    <!-- STORY -->
+
+    <div class="story-text">
+
+      <h2>品牌故事：一座飲食帝國的誕生</h2>
+
+      <p>
+        金包府代表著傳統包點文化的一次華麗進化。
+      </p>
+
+      <p>
+        從最初的社區烘焙品牌「Bakpau A8」開始，
+        我們不斷思考：包子是否能超越填飽肚子的功能，
+        成為一種結合文化、美學與味覺享受的生活體驗？
+      </p>
+
+      <p>
+        因此，金包府誕生了。
+      </p>
+
+      <p>
+        我們以皇室御膳文化為靈感，
+        打造專屬於現代人的「包子帝國」，
+        將深厚的傳統工藝、精緻的視覺設計與頂級風味融合於每一顆包子之中，
+        重新定義人們對包點的想像。
+      </p>
+
+    </div>
+
+    <!-- BRAND CORE -->
+
+    <div style="margin-top:80px;">
+
+      <div class="section-header">
+        <span>Brand Core</span>
+        <h2>金包府的品牌寓意</h2>
+      </div>
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+          <div class="feature-icon">👑</div>
+
+          <div>
+            <h4>金（Gold）</h4>
+
+            <p>
+              象徵金黃色澤的柔軟麵皮，
+              以及對職人工藝的極致追求。
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🥟</div>
+
+          <div>
+            <h4>包（Bun）</h4>
+
+            <p>
+              代表傳統風味的傳承、
+              飽滿紮實的內餡，
+              以及不斷創新的產品精神。
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">🏛️</div>
+
+          <div>
+            <h4>府（Mansion）</h4>
+
+            <p>
+              寓意古典府邸與御膳文化，
+              將日常飲食提升為兼具品質與儀式感的沉浸式體驗。
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- GOLDEN STANDARD -->
+
+    <div style="margin-top:100px;">
+
+      <div class="section-header">
+        <span>Golden Standard</span>
+        <h2>金包府的黃金品質標準</h2>
+      </div>
+
+      <div class="promo-grid">
+
+        <div class="promo-card">
+          <h3>☁️ 極致蓬鬆</h3>
+
+          <p>
+            採用精準發酵工藝，
+            打造如雲朵般柔軟且富有彈性的麵皮口感。
+          </p>
+        </div>
+
+        <div class="promo-card">
+          <h3>🥇 黃金比例</h3>
+
+          <p>
+            完美平衡鮮嫩肉塊與飽滿湯汁，
+            拒絕廉價肉泥與過度濕軟的口感。
+          </p>
+        </div>
+
+        <div class="promo-card">
+          <h3>🔥 層次鮮香</h3>
+
+          <p>
+            透過獨家醬料配方與香料調和，
+            創造餐廳等級的濃郁鮮味體驗。
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- SOCIAL PROOF -->
+
+    <div style="margin-top:100px;">
+
+      <div class="promo-card"
+           style="text-align:center;
+                  background:linear-gradient(135deg,#d4a94d,#f5dd8f);
+                  color:#4e190e;">
+
+        <h2 style="margin-bottom:15px;">
+          ⭐ 全球盲測評分 10 / 10
+        </h2>
+
+        <p style="font-size:1.1rem;">
+          多國消費者參與盲測體驗，
+          金包府憑藉黃金比例內餡、
+          極致蓬鬆麵皮與獨特風味，
+          榮獲一致好評。
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- EXPERIENCE -->
+
+    <div style="margin-top:100px;">
+
+      <div class="section-header">
+        <span>Experience</span>
+        <h2>每一口，都是一場儀式</h2>
+      </div>
+
+      <p>
+        在金包府，
+        我們相信飲食不只是填飽肚子，
+        更是一種值得被珍惜的儀式。
+      </p>
+
+      <br>
+
+      <p>
+        坐落於台南安平老街的旗艦店，
+        融合古典皇室元素與現代設計語彙，
+        打造兼具視覺與味覺享受的沉浸式空間。
+      </p>
+
+      <br>
+
+      <p>
+        從經典鮮肉包到創意金沙甜點系列，
+        我們希望讓不同世代的顧客都能在這裡找到屬於自己的美味回憶。
+      </p>
+
+    </div>
+
+    <!-- VISION -->
+
+    <div style="margin-top:100px;">
+
+      <div class="section-header">
+        <span>Our Vision</span>
+        <h2>我們的願景</h2>
+      </div>
+
+      <p>
+        長久以來，
+        頂級工藝與精緻美食似乎總屬於少數人。
+      </p>
+
+      <br>
+
+      <p>
+        而今天，
+        金包府希望打開御膳大門，
+        讓每一位顧客都能享受到皇室等級的品質與款待。
+      </p>
+
+      <br>
+
+      <p>
+        透過傳統技藝與現代創意的融合，
+        我們將持續打造兼具文化底蘊、
+        創新精神與品牌魅力的包點體驗。
+      </p>
+
+      <h2 style="
+        margin-top:40px;
+        text-align:center;
+        color:#f6d17a;">
+        「庶民也能享有的御膳級饗宴」
+      </h2>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <h3>金包府</h3>
+          <p>
+            Gilded Bun Mansion 將傳統包點文化與現代沉浸式設計融合，
+            打造屬於台灣的新世代御膳品牌。
+          </p>
+        </div>
+
+        <div>
+          <h4>網站導覽</h4>
+          <div class="footer-links">
+            <a href="#menu">御膳菜單</a>
+            <a href="#story">品牌故事</a>
+            <a href="#promo">優惠活動</a>
+            <a href="#order">線上訂購</a>
+          </div>
+        </div>
+
+        <div class="footer-contact">
+          <h4>聯絡資訊</h4>
+          <p>Email: hello@gildedbun.tw</p>
+          <p>LINE 官方帳號：@gildedbun</p>
+          <p>營業時間：9:00 - 3:00</p>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 金包府 Gilded Bun Mansion. All Rights Reserved.
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
